@@ -56,14 +56,14 @@
             </div>
 
             <!-- Mobile Navigation -->
-            <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2">
-                <a href="#home" class="block py-2 text-gray-700 hover:text-primary">Home</a>
-                <a href="#about" class="block py-2 text-gray-700 hover:text-primary">About</a>
-                <a href="#services" class="block py-2 text-gray-700 hover:text-primary">Services</a>
-                <a href="#pricing" class="block py-2 text-gray-700 hover:text-primary">Pricing</a>
-                <a href="#testimonials" class="block py-2 text-gray-700 hover:text-primary">Testimonials</a>
-                <a href="#faq" class="block py-2 text-gray-700 hover:text-primary">FAQ</a>
-                <a href="#contact" class="block py-2 text-gray-700 hover:text-primary">Contact</a>
+            <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2 opacity-0 translate-y-2 transition-all duration-300">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-primary transition">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-primary transition">About</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-primary transition">Services</a>
+                <a href="#pricing" class="block py-2 text-gray-700 hover:text-primary transition">Pricing</a>
+                <a href="#testimonials" class="block py-2 text-gray-700 hover:text-primary transition">Testimonials</a>
+                <a href="#faq" class="block py-2 text-gray-700 hover:text-primary transition">FAQ</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-primary transition">Contact</a>
             </div>
         </nav>
     </header>
@@ -230,6 +230,30 @@
         </div>
     </section>
 
+    <!-- Statistics Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="clients-counter">500</div>
+                    <p class="text-blue-100">Happy Clients</p>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="projects-counter">1200</div>
+                    <p class="text-blue-100">Projects Completed</p>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="years-counter">8</div>
+                    <p class="text-blue-100">Years Experience</p>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="support-counter">24/7</div>
+                    <p class="text-blue-100">Support Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Testimonials Section -->
     <section id="testimonials" class="py-16 bg-gray-50">
         <div class="container mx-auto px-6">
@@ -304,6 +328,34 @@
                     <h3 class="text-lg font-semibold mb-3">What payment methods do you accept?</h3>
                     <p class="text-gray-600">We accept credit cards, PayPal, bank transfers, and cryptocurrency. We can also set up custom payment plans for larger projects.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Stay Updated</h2>
+                <p class="text-blue-100 max-w-2xl mx-auto">
+                    Subscribe to our newsletter for the latest updates, tips, and exclusive offers.
+                </p>
+            </div>
+            <div class="max-w-md mx-auto">
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email" 
+                        class="flex-1 px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-white"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+                    >
+                        Subscribe
+                    </button>
+                </form>
             </div>
         </div>
     </section>
@@ -420,11 +472,93 @@
         </div>
     </footer>
 
-    <!-- JavaScript for mobile menu -->
+    <!-- Enhanced JavaScript -->
     <script>
+        // Enhanced mobile menu with smooth transitions
         document.getElementById('menu-btn').addEventListener('click', function() {
             const mobileMenu = document.getElementById('mobile-menu');
             mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('opacity-0');
+            mobileMenu.classList.toggle('translate-y-2');
+            
+            if (!mobileMenu.classList.contains('hidden')) {
+                setTimeout(() => {
+                    mobileMenu.classList.remove('opacity-0');
+                    mobileMenu.classList.remove('translate-y-2');
+                }, 10);
+            }
+        });
+
+        // Counter animation for statistics
+        function animateCounter(elementId, target, duration = 2000) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    current = target;
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 16);
+        }
+
+        // Intersection Observer for counter animation
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('clients-counter', 500);
+                    animateCounter('projects-counter', 1200);
+                    animateCounter('years-counter', 8);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe the statistics section
+        const statsSection = document.querySelector('section.bg-primary');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Form submission handlers
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Add your form submission logic here
+                alert('Thank you for your submission!');
+                this.reset();
+            });
         });
     </script>
 </body>
